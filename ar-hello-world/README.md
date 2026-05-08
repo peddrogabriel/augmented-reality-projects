@@ -15,3 +15,7 @@ This project displays a static 3D model in an augmented reality scene.
 - A-Frame
 - Hyper3D AI (Rodin)
 - TinyGLB
+
+## 📸 Project Preview
+
+![Project Preview](assets/ar-hello-world.png)
