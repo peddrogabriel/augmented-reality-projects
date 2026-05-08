@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Hello World</title>
+
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+</head>
+
+<body>
+
+    <a-scene>
+
+      <!-- ========== LIGHTING ========== -->
+
+      <a-entity light="type: ambient; color: #EEE; intensity: 5.0"></a-entity>
+
+      <a-entity light="type: directional; color: #FFF; intensity: 5.0" position="-0.5 1 1"></a-entity>
+
+      <a-entity
+                gltf-model="https://cdn.tinyglb.com/models/3170550f56a040909bc6309809cca81d.glb"
+                position="0 0 -4"
+                scale="1 1 1"
+                rotation="0 0 0">
+      </a-entity>
+
+      <!-- ========== ENVIRONMENT ========== -->
+
+      <a-plane position="0 0 -4" rotation="-90 0 0" width="4" height="4" color="#7BC8A4"></a-plane>
+
+      <a-sky color="#ECECEC"></a-sky>
+
+    </a-scene>
+
+</body>
+</html>
