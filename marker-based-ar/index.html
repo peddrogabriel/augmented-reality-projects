@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AR Martial Arts Advertisement</title>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+
+  <!-- AR.js -->
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+  <!-- Animation Support (Mixamo / animation-mixer) -->
+  <script src="https://cdn.jsdelivr.net/npm/aframe-extras@6.1.1/dist/aframe-extras.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Cena AR -->
+  <a-scene embedded arjs="sourceType: webcam;" xr-mode-ui="enabled: false">
+
+    <!-- Iluminação -->
+    <a-entity light="type: ambient; color: #EEE; intensity: 1.5"></a-entity>
+    <a-entity light="type: directional; color: #FFF; intensity: 9.0"
+              position="-0.141 -0.338 3.361"></a-entity>
+
+    <!-- Marcador Hiro -->
+    <a-marker preset="hiro">
+
+      <!-- Personagem Animado -->
+      <a-entity
+        id="modelo"
+        gltf-model="assets/personagem.glb"
+        animation-mixer="loop: repeat"
+        position="-0.4 0.05 -0.6"
+        scale="0.6 0.6 0.6">
+      </a-entity>
+
+      <!-- Cartão 3D (Background) -->
+      <a-entity
+        id="card"
+        gltf-model="assets/card.glb"
+        position="0 0 0"
+        scale="0.07 0.07 0.07"
+        rotation="0 90 0">
+      </a-entity>
+
+    </a-marker>
+
+    <!-- Câmera -->
+    <a-entity camera></a-entity>
+
+  </a-scene>
+
+  <!-- Interface -->
+  <div id="ar-interface">
+
+    <div id="titulo">📱 Aula 2: Realidade Aumentada</div>
+
+    <div id="status" class="status-waiting">
+      <div class="status-icon">📷</div>
+      <div class="status-text">
+        Aponte a câmera para o marcador Hiro
+      </div>
+    </div>
+
+    <div id="animation-info">
+      <div class="info-label">Animações:</div>
+      <div id="animation-count">Carregando modelo...</div>
+    </div>
+
+    <div id="instructions">
+      <div class="instruction-title">📋 Instruções:</div>
+      <ol>
+        <li>
+          Baixe o
+          <a href="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png"
+             target="_blank">
+            marcador Hiro
+          </a>
+          e imprima
+        </li>
+        <li>Permita o acesso à câmera</li>
+        <li>Aponte a câmera para o marcador</li>
+      </ol>
+    </div>
+
+  </div>
+
+  <!-- Botão Menu -->
+  <button id="menu-toggle" aria-label="Abrir/fechar menu">
+    ☰
+  </button>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
