@@ -59,7 +59,7 @@ The project was originally prototyped in CodePen and later converted into a stan
 
 ## 🎥 Project Demo
 
-https://github.com/user-attachments/assets/link-video
+https://github.com/user-attachments/assets/198167d4-a0a7-47f4-8c58-aa744cf2cd3e
 
 
 ## 📸 Screenshots
