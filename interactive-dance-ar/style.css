@@ -1,0 +1,291 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ========== BOTÃO DE TOGGLE DO MENU ========== */
+#menu-toggle {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+
+  background: #000;
+  color: #39ff14;
+
+  border: 2px solid #39ff14;
+
+  font-size: 24px;
+  cursor: pointer;
+
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.6);
+
+  transition: all 0.3s ease;
+}
+
+#menu-toggle:hover {
+  background: #39ff14;
+  color: #000;
+  box-shadow: 0 0 20px rgba(57, 255, 20, 1);
+}
+
+#menu-toggle:active {
+  transform: scale(0.9);
+}
+
+/* ========== PAINEL DE CONTROLES ========== */
+#animation-controls {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 380px;
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid rgba(57, 255, 20, 0.3);
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.2),
+  0 0 40px rgba(57, 255, 20, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 15px;
+  color: white;
+  z-index: 9999;
+  transition: all 0.3s ease;
+  animation: slideInUp 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+#animation-controls.hidden {
+  display: none;
+}
+
+/* ========== INFORMAÇÕES DO STATUS ========== */
+#animation-info {
+  text-align: center;
+  margin-bottom: 15px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#marker-status {
+  display: inline-block;
+  animation: glow 2s ease-in-out infinite;
+}
+
+#marker-status.found {
+  color: #38ef7d;
+  animation: successGlow 2s ease-in-out infinite;
+}
+
+#marker-status.lost {
+  color: #f5576c;
+  animation: errorPulse 1s ease-in-out infinite;
+}
+
+/* ========== SEÇÕES DE CONTROLE ========== */
+.control-section {
+  margin-bottom: 15px;
+}
+
+#activity-description {
+  font-size: 11px;
+  color: #aaa;
+  font-style: italic;
+  text-align: center;
+  margin: -4px 0 12px 0;
+  line-height: 1.5;
+}
+
+.control-section:last-of-type {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffd76e;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  text-align: center;
+  letter-spacing: 1.5px;
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* ========== GRID DE BOTÕES ========== */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ========== BOTÕES DE ANIMAÇÃO ========== */
+.anim-button {
+  padding: 14px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  background: #000000;
+  color: #39ff14;
+  border: 2px solid #39ff14;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+}
+
+.anim-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.anim-button:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.anim-button:hover {
+  background: #39ff14;
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.9);
+}
+
+.anim-button:active {
+  transform: translateY(0);
+}
+
+.anim-button.active {
+  background: #39ff14;
+  color: #000000;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.9);
+}
+
+/* ========== TEXTO DE CARREGAMENTO ========== */
+#loading-text {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 12px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+}
+
+#customization-tip {
+  text-align: center;
+  color: #999;
+  font-size: 11px;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* ========== ANIMAÇÕES ========== */
+@keyframes slideInUp {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(255, 215, 110, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255, 215, 110, 0.8);
+  }
+}
+
+@keyframes successGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(56, 239, 125, 0.6);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(56, 239, 125, 1);
+  }
+}
+
+@keyframes errorPulse {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(245, 87, 108, 0.6);
+    transform: scale(1);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(245, 87, 108, 1);
+    transform: scale(1.05);
+  }
+}
+
+/* ========== RESPONSIVIDADE ========== */
+@media (max-width: 768px) {
+  #menu-toggle {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    bottom: 15px;
+    left: 15px;
+    z-index: 10001;
+  }
+
+  #animation-controls {
+    width: calc(100% - 30px);
+    padding: 15px;
+    bottom: 80px;
+    left: 15px;
+    right: 15px;
+    transform: none;
+  }
+
+  .button-grid {
+    gap: 8px;
+  }
+
+  .anim-button {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+
+  .section-title {
+    font-size: 12px;
+  }
+}
+
+/* ========== MODO PAISAGEM ========== */
+@media (max-height: 600px) and (orientation: landscape) {
+  #animation-controls {
+    max-height: 35vh;
+    overflow-y: auto;
+  }
+}
+
+/* ========== SCROLLBAR ========== */
+#animation-controls::-webkit-scrollbar {
+  width: 6px;
+}
+
+#animation-controls::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+#animation-controls::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+}
